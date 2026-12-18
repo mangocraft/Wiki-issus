@@ -1,0 +1,32 @@
+name: 🐛 反馈坏图 / 失效链接 / 排版问题
+description: 报告 Wiki 页面中的图片无法加载、链接 404、表格错位或移动端显示异常
+title: "[站点反馈] "
+labels: ["wiki-suggestion", "site-bug"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 问题页面网址或词条名称
+      placeholder: 例如：/wiki/rail-map/ 或 轨道交通线网示意图
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: 出现问题的设备与主题
+      options:
+        - 电脑端 · 浅色模式
+        - 电脑端 · 深色模式
+        - 手机端 · 浅色模式
+        - 手机端 · 深色模式
+        - 全部设备均存在
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与截图
+      description: 请简要说明具体问题，可直接拖拽或粘贴截图
+      placeholder: 例如：某张图片显示裂图 / 点击某链接跳转 404…
+    validations:
+      required: true
