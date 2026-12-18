@@ -1,0 +1,41 @@
+name: ✨ 申请新增词条 / 组织展示
+description: 投稿全新的玩法攻略、公共机器收录，或申请更新/新增「游戏内组织一览」展示卡片
+title: "[新增词条] "
+labels: ["wiki-suggestion", "new-entry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎为芒果方块 Wiki 贡献新词条或组织展示信息！审核通过后将由管理组或 AI 定时整理排版并上线。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 期望归属分类
+      options:
+        - 游玩指南（新手、系统、玩法攻略）
+        - 游戏内组织一览（新增/更新组织卡片）
+        - 公共设施 / 公共机器列表补充
+        - 生电与红石专题
+        - 社区文化与梗
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 词条标题 / 组织名称
+      placeholder: 例如：三城区公共刷铁机使用说明 / XX小镇 组织介绍
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 投稿者游戏 ID / 组织负责人（可选）
+      placeholder: 便于联系核对与页面署名
+  - type: textarea
+    id: content
+    attributes:
+      label: 正文内容或组织介绍与招募信息
+      description: 支持直接写 Markdown、粘贴截图或附上组织文档与官网链接
+      placeholder: 请填写完整的词条草稿或组织简介、文档链接、官网地址及招募需求…
+    validations:
+      required: true
