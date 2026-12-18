@@ -1,0 +1,35 @@
+name: Welcome Wiki Suggestion
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment welcome message on new suggestion
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+            const hasMeta = body.includes('wiki-suggestion-meta');
+            const lines = [
+              `感谢 @${issue.user.login} 提交芒果方块 Wiki 修改建议！🥭`,
+              '',
+              '- 管理组会定期审阅本条建议；确认可行后会打上 `ai-approved` 标签，由 AI 定时任务自动修订并构建上线。',
+              '- 处理完成后本 Issue 会自动标记为 `ai-done` 并关闭；如需补充说明，管理组会标记 `need-info` 并在下方留言。',
+            ];
+            if (!hasMeta) {
+              lines.push('', '> 💡 小提示：下次在 Wiki 对应页面直接点击 **「提交修改建议」** 按钮，可自动附带精确文件路径，处理会更快哦！');
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: lines.join('\n'),
+            });
