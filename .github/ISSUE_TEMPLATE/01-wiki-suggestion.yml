@@ -1,0 +1,51 @@
+name: 📝 词条纠错与内容修改
+description: 提交现有 Wiki 词条的纠错、数值/指令更新、内容补充或排版优化建议
+title: "[Wiki修改建议] "
+labels: ["wiki-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助完善芒果方块粉丝服 Wiki！
+        请尽量 **一条 Issue 只针对一个词条**，管理组审核通过后会打上 `ai-approved` 标签并由 AI 定时更新上线。
+        > 注意：《服务器规则》《EULA》《民事权益与争议处理规则》《组织管理条例》由管理委员会统一维护，不接受直接改稿。
+  - type: input
+    id: target
+    attributes:
+      label: 目标词条名称（或文件路径）
+      description: 写明你要修改哪一页；若知道对应文件可一并填写
+      placeholder: 例如：部分公共机器列表（content/guides/public-machines.md）
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 建议类型
+      options:
+        - 内容纠错 / 指令或数值更新
+        - 补充新内容 / 攻略细节
+        - 排版、链接或图片优化
+        - 其他修改建议
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 你的游戏 ID / 称呼（可选）
+      placeholder: 便于署名致谢或核对情况
+  - type: textarea
+    id: detail
+    attributes:
+      label: 修改建议详情
+      description: 建议按「原文 → 建议修改为」的格式写清楚具体改动内容
+      placeholder: |
+        原文位置：
+        建议修改为：
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 补充说明 / 依据来源（可选）
+      description: 例如游戏内实测情况、坐标、群公告日期或相关截图（可直接粘贴图片）
+      placeholder: 例如：已在三城区实测 / 对应传送点已更新为 /warp xxx
