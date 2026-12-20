@@ -1,14 +1,15 @@
-name: Welcome Wiki Suggestion
+name: Welcome & Queue Wiki Suggestion
 
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
 
 permissions:
   issues: write
 
 jobs:
   welcome:
+    if: github.event.action == 'opened'
     runs-on: ubuntu-latest
     steps:
       - name: Comment welcome message on new suggestion
@@ -21,7 +22,7 @@ jobs:
             const lines = [
               `感谢 @${issue.user.login} 提交芒果方块 Wiki 修改建议！🥭`,
               '',
-              '- 管理组会定期审阅本条建议；确认可行后会打上 `ai-approved` 标签，由 AI 定时任务自动修订并构建上线。',
+              '- 管理组会定期审阅本条建议；确认可行后会打上 `ai-approved` 标签，由 AI 批处理流程修订并构建上线。',
               '- 处理完成后本 Issue 会自动标记为 `ai-done` 并关闭；如需补充说明，管理组会标记 `need-info` 并在下方留言。',
             ];
             if (!hasMeta) {
@@ -32,4 +33,33 @@ jobs:
               repo: context.repo.repo,
               issue_number: issue.number,
               body: lines.join('\n'),
+            });
+
+  approved:
+    if: github.event.action == 'labeled' && github.event.label.name == 'ai-approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify contributor when approved for AI batch update
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const marker = '<!-- ai-approved-notified -->';
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              per_page: 50,
+            });
+            if (comments.data.some((c) => (c.body || '').includes(marker))) return;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: [
+                marker,
+                '✅ 本条建议已通过管理组初审，并加入下一批 AI 修订队列！',
+                '',
+                '修订构建上线后，本 Issue 会自动更新为 `ai-done` 并附上在线页面链接。',
+              ].join('\n'),
             });
